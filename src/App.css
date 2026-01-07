@@ -1,59 +1,156 @@
-.movie-list-section{
-    display: flex;
-    flex-direction: column;
-    justify-content: start;
-    align-items: center;
-    gap: 80px;
-  }
-  
-  .card-movie {
-    width: 400px;
-    height: 250px;
-    border-radius: 10px;
-    border: none;
-    background-color: #ffffff;
-    box-shadow: 6px 0px 18px rgba(158, 156, 156, 0.25);
+/* CSS Variables */
+:root {
+  --card-width: 400px;
+  --card-height: 250px;
+  --card-border-radius: 10px;
+  --card-padding: 18px 14px;
+  --card-gap: 19px;
+  --card-background: #ffffff;
+  --card-shadow: 6px 0px 18px rgba(158, 156, 156, 0.25);
 
-    display: flex;
-    flex-direction: row;
-    justify-content: start;
-    align-items: start;
-    padding: 18px 14px;
-    gap: 19px;
-  }
+  --image-width: 102px;
+  --image-height: 100px;
+  --image-border-radius: 10px;
 
-  .image-in-card-movie{
-    width: 102px;
-    height: 100px;
-    border-radius: 10px;
+  --detail-gap: 17px;
+  --detail-text-color: #000000;
+  --detail-font-size: 20px;
+  --detail-font-weight: 400;
 
-  }
+  --genre-tag-width: 68px;
+  --genre-tag-height: 27px;
+  --genre-tag-background: #eaac99;
+  --genre-tag-font-size: 16px;
+  --genre-tag-padding: 6px;
+  --genre-tag-margin-right: 4px;
+  --genre-tag-border-radius: 10px;
 
-  .detail-in-card-movie{
-    display: flex;
-    flex-direction: column;
-    justify-content: start;
-    align-items: start;
-    gap: 17px;
-    color: black;
-  }
+  --section-gap: 80px;
+  --genres-container-max-width: 250px;
+}
 
-  .detail-in-card-movie p{
-    margin: 0px;
-    font-family: Kanit , Arial, Helvetica, sans-serif;
-    font-weight: 400;
-    font-size: 20px;
-    box-sizing: border-box;
-  }
+/* Movie List Section */
+.movie-list-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  gap: var(--section-gap);
+}
 
-  .detail-in-card-movie p span{
-    width: 68px;
-    height: 27px;
-    border-radius: 10px;
-    background-color: #EAAC99;
+.movie-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+}
 
-    font-weight: 400;
-    font-size: 16px;
-    padding: 6px;
-    margin-right: 4px;
-  }
+.movie-list-empty {
+  text-align: center;
+  padding: 2rem;
+}
+
+.movie-list-empty p {
+  font-size: 1.2rem;
+  color: var(--detail-text-color);
+}
+
+/* Movie Card */
+.card-movie {
+  width: var(--card-width);
+  height: var(--card-height);
+  border-radius: var(--card-border-radius);
+  border: none;
+  background-color: var(--card-background);
+  box-shadow: var(--card-shadow);
+
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: flex-start;
+  padding: var(--card-padding);
+  gap: var(--card-gap);
+}
+
+.image-in-card-movie {
+  width: var(--image-width);
+  height: var(--image-height);
+  border-radius: var(--image-border-radius);
+  object-fit: cover;
+}
+
+.detail-in-card-movie {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  gap: var(--detail-gap);
+  color: var(--detail-text-color);
+}
+
+.detail-in-card-movie p {
+  margin: 0;
+  font-weight: var(--detail-font-weight);
+  font-size: var(--detail-font-size);
+  box-sizing: border-box;
+}
+
+.detail-in-card-movie p strong {
+  font-weight: 500;
+}
+
+.genres-container {
+  display: flex;
+  flex-wrap: nowrap;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  gap: var(--genre-tag-margin-right);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(158, 156, 156, 0.5) transparent;
+}
+
+.genres-container::-webkit-scrollbar {
+  height: 4px;
+}
+
+.genres-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.genres-container::-webkit-scrollbar-thumb {
+  background-color: rgba(158, 156, 156, 0.5);
+  border-radius: 2px;
+}
+
+.genres-container::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(158, 156, 156, 0.7);
+}
+
+.detail-row-genres {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.detail-row-genres strong {
+  flex-shrink: 0;
+}
+
+.detail-row-genres .genres-container {
+  flex: 1;
+}
+
+.genres-container > span {
+  display: inline-block;
+  width: var(--genre-tag-width);
+  height: var(--genre-tag-height);
+  border-radius: var(--genre-tag-border-radius);
+  background-color: var(--genre-tag-background);
+  font-weight: var(--detail-font-weight);
+  font-size: var(--genre-tag-font-size);
+  padding: var(--genre-tag-padding);
+  text-align: center;
+  flex-shrink: 0;
+}
